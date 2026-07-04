@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Varázslók a weberly placen</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --hatter:        #F3EEE4;
+      --kartya:        #FFFFFF;
+      --perforacio-bg: #EFE7D8;
+      --perforacio:    #C9BC9F;
+      --keret:         #E2DACB;
+      --arany:         #B8842E;
+      --arany-szoveg:  #9C6A1E;
+      --voros:         #B5492A;
+      --szoveg:        #1E1B16;
+      --szurke:        #8A8276;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--hatter);
+      color: var(--szoveg);
+      padding: 3rem 1.25rem 5rem;
+      min-height: 100vh;
+    }
+
+    .oldal {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* === FEJLÉC === */
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--arany);
+      margin-bottom: 0.6rem;
+    }
+
+    .sorozat-cim {
+      font-family: 'Bebas Neue', 'Inter', sans-serif;
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      line-height: 0.95;
+      color: var(--szoveg);
+      margin-bottom: 1.1rem;
+  text-transform: uppercase;
+
+    }
+
+    .divider {
+      width: 64px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--arany), transparent);
+      margin-bottom: 2.5rem;
+    }
+
+    /* === SZEKCIÓ CÍM === */
+    .szekcio-cim {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .szekcio-cim span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--szurke);
+      white-space: nowrap;
+    }
+
+    .szekcio-cim::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--keret), transparent);
+    }
+
+    /* === ADATTÁBLÁZAT — "filmszalag" keret === */
+    .adattabla-kartya {
+      background: var(--kartya);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--keret);
+    }
+
+    /* film-perforáció csík a tetején */
+    .perforacio {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      height: 14px;
+      background: var(--perforacio-bg);
+      padding: 0 6px;
+    }
+
+    .perforacio span {
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--perforacio);
+    }
+
+    .adattabla {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .adattabla tr {
+      border-bottom: 1px solid var(--keret);
+      transition: background 0.15s ease;
+    }
+
+    .adattabla tr:last-child {
+      border-bottom: none;
+    }
+
+    .adattabla tr:hover {
+      background: var(--perforacio-bg);
+    }
+
+    .tabla-cimke {
+      padding: 0.95rem 1.25rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--szurke);
+      width: 42%;
+      white-space: nowrap;
+    }
+
+    .tabla-ertek {
+      padding: 0.95rem 1.25rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--szoveg);
+    }
+
+    .ertekeles-szam {
+      font-weight: 700;
+      color: var(--arany-szoveg);
+    }
+
+    .ertekeles-szavazat {
+      font-size: 0.78rem;
+      color: var(--szurke);
+      font-weight: 400;
+      margin-left: 6px;
+    }
+
+    .csillag {
+      color: var(--arany);
+    }
+
+    /* === RESZPONZÍV === */
+    @media (max-width: 560px) {
+      body { padding: 2rem 1rem 4rem; }
+      .tabla-cimke { padding: 0.85rem 0.9rem; font-size: 0.65rem; }
+      .tabla-ertek { padding: 0.85rem 0.9rem; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="oldal">
+
+  <!-- FEJLÉC -->
+  <div class="eyebrow">Sorozat adatlap</div>
+  <h1 class="sorozat-cim">Varázslók a weberly placen</h1>
+  <div class="divider"></div>
+
+  <div class="szekcio-cim"><span>Adatok</span></div>
+
+  <!-- ============================================================
+       ADATTÁBLÁZAT
+       Töltsd ki a saját sorozatod adataival.
+       Sorokat törölhetsz vagy hozzáadhatsz szabadon — másold le
+       az egyik <tr> blokkot.
+       ============================================================ -->
+  <div class="adattabla-kartya">
+    <div class="perforacio"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <table class="adattabla">
+
+ <tr>
+        <td class="tabla-cimke">Leírás</td>
+        <td class="tabla-ertek">A Russo testvérek, Alex, Justin és Max teljesen átlagos New York-i gyerekeknek tűnhetnének… ha nem ismernénk óriási titkukat. Ők ugyanis mind a hárman varázslótanoncok! Alexnek és két bátyjának rengeteget kell még tanulnia; leckéik közt van a szőnyegröptetés, az idővisszafordítás és a hatásos varázspálca-suhogtatatás.</td>
+      </tr>
+
+      <tr>
+        <td class="tabla-cimke">Eredeti cím</td>
+        <td class="tabla-ertek">Wizards of Waverly Place</td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">TMDb értékelés</td>
+        <td class="tabla-ertek">
+          <span class="csillag">★</span>
+          <span class="ertekeles-szam">8.4 pont</span>
+          <span class="ertekeles-szavazat"></span>
+        </td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">Első adás dátuma</td>
+        <td class="tabla-ertek">2007. Október 12.</td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">Utolsó adás dátuma</td>
+        <td class="tabla-ertek">2012. Január 06.</td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">Évad</td>
+        <td class="tabla-ertek">4 db</td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">Epizódok</td>
+        <td class="tabla-ertek">106 db</td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">Átlagos időtartam</td>
+        <td class="tabla-ertek">23 perc</td>
+      </tr>
+      <tr>
+        <td class="tabla-cimke">Műfaj</td>
+        <td class="tabla-ertek">Sci-Fi, Kids, Vígjáték</td>
+      </tr>
+
+      <!-- ÚJ SOR: másold ezt a blokkot -->
+      <!--
+      <tr>
+        <td class="tabla-cimke">Címke</td>
+        <td class="tabla-ertek">Érték</td>
+      </tr>
+      -->
+
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
